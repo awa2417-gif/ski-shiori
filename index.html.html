@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>信州・北志賀 スノボ旅のしおり（2027.1.15-16）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind設定：游ゴシック体優先のフォントファミリーと独自カラーパレットを定義
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            jp: ['"Yu Gothic"', '"游ゴシック体"', '"Hiragino Kaku Gothic ProN"', '"Meiryo"', 'sans-serif'],
+          },
+          colors: {
+            navyDeep: '#0B1D3A',
+            navyMid: '#15325B',
+            iceBlue: '#EBF5FF',
+            winterBlue: '#0284C7',
+            snowWhite: '#F8FAFC',
+            amberWarm: '#D97706',
+            amberSoft: '#FEF3C7',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* スマホ縦画面で快適に読むためのベーススタイル */
+    html {
+      scroll-behavior: smooth;
+      font-family: "Yu Gothic", "游ゴシック体", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    }
+
+    body {
+      font-family: "Yu Gothic", "游ゴシック体", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background-color: #E2E8F0;
+      color: #0F172A;
+      line-height: 1.7;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* タイムラインの縦線スタイル */
+    .timeline-line::before {
+      content: "";
+      position: absolute;
+      left: 19px;
+      top: 34px;
+      bottom: -14px;
+      width: 2px;
+      background: linear-gradient(to bottom, #38BDF8, #CBD5E1);
+    }
+
+    .timeline-item:last-child .timeline-line::before {
+      display: none;
+    }
+
+    /* カードの滑らかなホバー・アクティブ遷移 */
+    .card-lift {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-lift:active {
+      transform: scale(0.99);
+    }
+
+    /* チェックボックス完了時のテキスト装飾 */
+    .check-done-text {
+      text-decoration: line-through;
+      color: #64748B;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center">
+  <!-- スマホ縦画面に最適化した中央カラム（最大500px・全幅対応） -->
+  <div class="w-full max-w-[500px] min-h-screen bg-snowWhite shadow-2xl flex flex-col relative border-x border-slate-200">
+
+    <!-- 1. ヘッダー＆概要サマリー -->
+    <header class="bg-gradient-to-br from-navyDeep via-navyMid to-winterBlue text-white px-5 pt-6 pb-7 rounded-b-3xl shadow-lg relative overflow-hidden">
+      <!-- 背景装飾：雪山＆雪の結晶SVG -->
+      <svg class="absolute -right-6 -top-4 w-44 h-44 text-white/10 pointer-events-none" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+        <path d="M10 145 L58 62 L86 105 L114 48 L155 145 Z" fill="currentColor" />
+        <circle cx="38" cy="34" r="4" fill="currentColor" />
+        <circle cx="128" cy="26" r="5" fill="currentColor" />
+        <circle cx="96" cy="22" r="3" fill="currentColor" />
+      </svg>
+
+      <!-- 上部バッジ -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 relative z-10">
+        <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm text-sky-100 text-xs font-bold px-3 py-1 rounded-full border border-white/20">
+          <span>2027.01.15(金) - 01.16(土)</span>
+          <span>｜1泊2日</span>
+        </span>
+        <span class="inline-flex items-center gap-1 bg-amberWarm text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+          <span>32歳 男子5人旅</span>
+        </span>
+      </div>
+
+      <!-- メインタイトル＆ヒーローイラスト -->
+      <div class="flex items-center justify-between gap-3 relative z-10">
+        <div>
+          <p class="text-sky-200 text-xs font-bold tracking-wider mb-1">SHINSHU / KITASHIGA TRIP GUIDE</p>
+          <h1 class="text-2xl font-bold tracking-tight leading-snug">
+            信州・北志賀<br />
+            <span class="text-sky-300">スノボ旅のしおり</span>
+          </h1>
+          <p class="text-xs text-sky-100 mt-2 leading-relaxed">
+            経験者5名・両日ガッツリ滑走＆夜は宿で部屋飲み宴会！
+          </p>
+        </div>
+
+        <!-- オリジナルSVGイラスト：スノーボーダー -->
+        <div class="shrink-0 w-28 h-28 bg-white/10 rounded-2xl p-2 border border-white/20 flex items-center justify-center">
+          <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="スノーボーダーのイラスト">
+            <!-- 空と雪山背景 -->
+            <circle cx="60" cy="60" r="54" fill="#E0F2FE" fill-opacity="0.2" />
+            <path d="M12 96 L42 54 L62 80 L84 46 L110 96 Z" fill="#FFFFFF" fill-opacity="0.35" />
+            <!-- スノーボード -->
+            <g transform="rotate(-18 62 82)">
+              <rect x="28" y="77" width="68" height="10" rx="5" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.5" />
+              <circle cx="52" cy="82" r="2.2" fill="#0B1D3A" />
+              <circle cx="72" cy="82" r="2.2" fill="#0B1D3A" />
+            </g>
+            <!-- ライダー体・ウェア -->
+            <path d="M52 52 L68 50 L73 74 L63 76 L58 62 L49 77 L40 73 Z" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.5" stroke-linejoin="round" />
+            <!-- ゴーグル＆ビーニー -->
+            <circle cx="60" cy="36" r="11" fill="#FDE68A" stroke="#0B1D3A" stroke-width="1.5" />
+            <path d="M48 34 Q60 21 72 34 Z" fill="#EF4444" stroke="#FEE2E2" stroke-width="1.2" />
+            <rect x="53" y="33" width="16" height="7" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5" />
+            <!-- 舞う雪粒 -->
+            <circle cx="24" cy="42" r="2.5" fill="#FFFFFF" />
+            <circle cx="96" cy="34" r="2" fill="#FFFFFF" />
+            <circle cx="88" cy="66" r="2.5" fill="#FFFFFF" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- プラン＆構成情報ボックス -->
+      <div class="mt-4 bg-navyDeep/55 backdrop-blur-md rounded-2xl p-3.5 border border-white/15 text-xs space-y-1.5 relative z-10">
+        <div class="flex items-start gap-2">
+          <span class="text-amber-300 font-bold shrink-0">プラン：</span>
+          <span class="text-white/95">オリオンツアー「X-JAM高井富士＆よませ温泉スキー場／シャトーテル北志賀」</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="text-sky-300 font-bold shrink-0">メンバー：</span>
+          <span class="text-white/95">ウェア持参組 2名 ／ フルレンタル組 3名（計5名・全員経験者）</span>
+        </div>
+      </div>
+
+      <!-- クイック指標3カード -->
+      <div class="grid grid-cols-3 gap-2 mt-3 relative z-10 text-center">
+        <div class="bg-white/12 rounded-xl py-2 px-1.5 border border-white/15">
+          <div class="text-[11px] text-sky-200">滑走スケジュール</div>
+          <div class="text-sm font-bold text-white mt-0.5">両日ガッツリ</div>
+        </div>
+        <div class="bg-white/12 rounded-xl py-2 px-1.5 border border-white/15">
+          <div class="text-[11px] text-amber-200">夜のイベント</div>
+          <div class="text-sm font-bold text-white mt-0.5">宿で部屋飲み</div>
+        </div>
+        <div class="bg-white/12 rounded-xl py-2 px-1.5 border border-white/15">
+          <div class="text-[11px] text-sky-200">1人あたり目安</div>
+          <div class="text-sm font-bold text-amber-300 mt-0.5">約3万円前後</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ページ内クイックナビゲーション（スマホ親指操作向け） -->
+    <nav aria-label="セクション移動" class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-3 py-2 flex items-center justify-between gap-1.5 shadow-sm">
+      <a href="#day1" class="flex-1 text-center text-xs font-bold py-2 px-2 rounded-xl bg-iceBlue text-navyMid hover:bg-sky-100 transition">
+        1日目（金）
+      </a>
+      <a href="#day2" class="flex-1 text-center text-xs font-bold py-2 px-2 rounded-xl bg-iceBlue text-navyMid hover:bg-sky-100 transition">
+        2日目（土）
+      </a>
+      <a href="#cost" class="flex-1 text-center text-xs font-bold py-2 px-2 rounded-xl bg-amberSoft text-amber-900 hover:bg-amber-200/70 transition">
+        費用目安
+      </a>
+      <a href="#checklist" class="flex-1 text-center text-xs font-bold py-2 px-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 transition">
+        持ち物・予約
+      </a>
+    </nav>
+
+    <!-- メインコンテンツ -->
+    <main class="px-4 py-6 space-y-8 flex-1">
+
+      <!-- 2. 1日目タイムスケジュール -->
+      <section id="day1" class="scroll-mt-14">
+        <div class="flex items-center justify-between bg-navyDeep text-white px-4 py-3 rounded-2xl shadow-md mb-4">
+          <div class="flex items-center gap-2.5">
+            <!-- SVG：観光バスアイコン -->
+            <div class="w-10 h-10 rounded-xl bg-winterBlue/30 flex items-center justify-center shrink-0 border border-sky-300/30">
+              <svg viewBox="0 0 48 48" class="w-6 h-6" aria-hidden="true">
+                <rect x="7" y="12" width="34" height="21" rx="5" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="2" />
+                <rect x="11" y="16" width="8" height="7" rx="1.5" fill="#0284C7" />
+                <rect x="21" y="16" width="8" height="7" rx="1.5" fill="#0284C7" />
+                <rect x="31" y="16" width="6" height="7" rx="1.5" fill="#0284C7" />
+                <line x1="7" y1="27" x2="41" y2="27" stroke="#F59E0B" stroke-width="2.5" />
+                <circle cx="14" cy="35" r="4" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5" />
+                <circle cx="34" cy="35" r="4" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5" />
+              </svg>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold text-sky-300 tracking-wider block">DAY 01</span>
+              <h2 class="text-lg font-bold leading-tight">1日目：1月15日(金)</h2>
+            </div>
+          </div>
+          <span class="text-xs bg-white/15 px-2.5 py-1 rounded-full font-bold">移動・滑走・宴会</span>
+        </div>
+
+        <div class="space-y-3">
+          <!-- 06:30 新宿 集合 -->
+          <div class="timeline-item relative">
+            <div class="timeline-line bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm card-lift flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-navyMid text-white font-bold text-xs flex flex-col items-center justify-center shrink-0 z-10">
+                <span>06:30</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-navyDeep text-sm">新宿 集合</h3>
+                  <span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-bold shrink-0">出発前</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">
+                  新宿の指定集合場所へ集合。車内で食べる朝ごはんや飲み物は事前にコンビニで購入しておくとスムーズ。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 06:50 新宿 出発 -->
+          <div class="timeline-item relative">
+            <div class="timeline-line bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm card-lift flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-winterBlue text-white font-bold text-xs flex flex-col items-center justify-center shrink-0 z-10">
+                <span>06:50</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-navyDeep text-sm">新宿 出発（途中SA休憩あり）</h3>
+                  <span class="text-[11px] bg-sky-50 text-winterBlue px-2 py-0.5 rounded-full font-bold shrink-0">バス移動</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">
+                  定刻発車のため時間厳守！道中はSA休憩をはさみながら北信州へ。USB/コンセント付シートなら移動中に充電も可能。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12:15頃 高井富士バスセンター着 -->
+          <div class="timeline-item relative">
+            <div class="timeline-line bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm card-lift flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-sky-600 text-white font-bold text-[11px] flex flex-col items-center justify-center shrink-0 z-10 leading-none">
+                <span>12:15</span>
+                <span class="text-[9px] mt-0.5">頃</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-navyDeep text-sm">高井富士バスセンター着 → 宿へ移動</h3>
+                  <span class="text-[11px] bg-sky-50 text-sky-700 px-2 py-0.5 rounded-full font-bold shrink-0">徒歩約3分</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">
+                  宿「シャトーテル北志賀」へ移動し、更衣室で着替え＆コインロッカー（200〜300円）へ荷物を預け入れ。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12:45 レンタル受取・軽食 -->
+          <div class="timeline-item relative">
+            <div class="timeline-line bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm card-lift flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-cyan-600 text-white font-bold text-xs flex flex-col items-center justify-center shrink-0 z-10">
+                <span>12:45</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-navyDeep text-sm">レンタル受取＆軽食</h3>
+                  <span class="text-[11px] bg-cyan-50 text-cyan-800 px-2 py-0.5 rounded-full font-bold shrink-0">現地免責払</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">
+                  5人分のボードと、3人分のウェア・小物3点を受取（物損免責補償料を現地払い）。サクッと軽食をとって滑走準備。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 13:15 1日目滑走スタート -->
+          <div class="timeline-item relative">
+            <div class="timeline-line bg-gradient-to-br from-sky-50 to-iceBlue rounded-2xl p-3.5 border border-sky-200 shadow-sm card-lift flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-winterBlue text-white font-bold text-xs flex flex-col items-center justify-center shrink-0 z-10 shadow">
+                <span>13:15</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-navyDeep text-sm">1日目滑走スタート（約3時間）</h3>
+                  <span class="text-[11px] bg-winterBlue text-white px-2 py-0.5 rounded-full font-bold shrink-0">X-JAM高井富士</span>
+                </div>
+                <p class="text-xs text-slate-700 mt-1">
+                  経験者5人でX-JAM高井富士エリアを中心に滑走！地形やパーク、フリーランで初日の感覚を掴む。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 16:30 チェックイン＆部屋飲み買い出し -->
+          <div class="timeline-item relative">
+            <div class="timeline-line bg-amberSoft/60 rounded-2xl p-3.5 border border-amber-200 shadow-sm card-lift flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-amber-600 text-white font-bold text-xs flex flex-col items-center justify-center shrink-0 z-10">
+                <span>16:30</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-amber-950 text-sm">チェックイン＆部屋飲み買い出し</h3>
+                  <span class="text-[11px] bg-amber-200/80 text-amber-950 px-2 py-0.5 rounded-full font-bold shrink-0">早め確保推奨</span>
+                </div>
+                <p class="text-xs text-slate-700 mt-1">
+                  部屋へ荷物を置き、周辺コンビニ等で夜のお酒・氷・おつまみを買い出し。地元の売店等は営業時間が不定期なため早めに確保！
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 17:15 大浴場で入浴 -->
+          <div class="timeline-item relative">
+            <div class="timeline-line bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm card-lift flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-teal-600 text-white font-bold text-xs flex flex-col items-center justify-center shrink-0 z-10">
+                <span>17:15</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-navyDeep text-sm">大浴場で入浴（15:00〜23:00）</h3>
+                  <span class="text-[11px] bg-teal-50 text-teal-800 px-2 py-0.5 rounded-full font-bold shrink-0">夕食前入浴</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">
+                  滑走の疲れをリセット。飲酒後の入浴を避け、夕食前にさっぱり済ませておくのがベスト。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 18:00 夕食（信州味噌鶏鍋60分食べ放題） -->
+          <div class="timeline-item relative">
+            <div class="timeline-line bg-white rounded-2xl p-3.5 border border-amber-200/80 shadow-sm card-lift flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-orange-600 text-white font-bold text-xs flex flex-col items-center justify-center shrink-0 z-10">
+                <span>18:00</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-navyDeep text-sm">夕食：信州味噌鶏鍋60分食べ放題</h3>
+                  <span class="text-[11px] bg-orange-100 text-orange-800 px-2 py-0.5 rounded-full font-bold shrink-0">ごはんおかわりOK</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">
+                  温かい信州味噌鶏鍋とごはんでしっかり栄養補給。翌日の滑走に向けて腹ごしらえ。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 19:30 部屋で5人飲み会 -->
+          <div class="timeline-item relative">
+            <div class="timeline-line bg-gradient-to-br from-amberSoft to-orange-100/70 rounded-2xl p-4 border border-amber-300 shadow-sm card-lift flex items-start gap-3">
+              <div class="w-11 h-11 rounded-full bg-amberWarm text-white font-bold text-xs flex flex-col items-center justify-center shrink-0 z-10 shadow">
+                <span>19:30</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <h3 class="font-bold text-amber-950 text-sm">部屋で5人飲み会スタート！</h3>
+                  <span class="text-[11px] bg-amberWarm text-white px-2 py-0.5 rounded-full font-bold shrink-0">24:00頃就寝目安</span>
+                </div>
+                <div class="flex items-center gap-2.5 mt-1.5">
+                  <!-- オリジナルSVGイラスト：鍋＆乾杯ジョッキ -->
+                  <svg viewBox="0 0 64 44" class="w-14 h-10 shrink-0" aria-label="鍋と乾杯のイラスト">
+                    <!-- 鍋 -->
+                    <ellipse cx="22" cy="26" rx="14" ry="8" fill="#D97706" stroke="#78350F" stroke-width="1.5" />
+                    <path d="M8 26 Q8 37 22 37 Q36 37 36 26 Z" fill="#B45309" stroke="#78350F" stroke-width="1.5" />
+                    <path d="M15 14 Q13 18 15 21 M22 12 Q20 17 22 21 M29 14 Q27 18 29 21" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" fill="none" />
+                    <!-- ジョッキ -->
+                    <rect x="41" y="16" width="14" height="19" rx="2.5" fill="#FDE68A" stroke="#92400E" stroke-width="1.5" />
+                    <path d="M55 20 H59 V30 H55" stroke="#92400E" stroke-width="1.5" fill="none" />
+                    <circle cx="45" cy="15" r="4" fill="#FFFFFF" />
+                    <circle cx="51" cy="15" r="4.5" fill="#FFFFFF" />
+                  </svg>
+                  <p class="text-xs text-amber-950/90 leading-relaxed">
+                    今日の滑走動画やラインの振り返りで盛り上がる時間！2日目も朝から滑るため、<strong>24:00頃を目安に就寝</strong>すると翌日快適。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 2日目タイムスケジュール -->
+      <section id="day2" class="scroll-mt-14">
+        <div class="flex items-center justify-between bg-navyMid text-white px-4 py-3 rounded-2xl shadow-md mb-4">
+          <div class="flex items-center gap-2.5">
+            <!-- SVG：雪山＆リフトアイコン -->
+            <div class="w-10 h-10 rounded-xl bg-sky-400/25 flex items-center justify-center shrink-0 border border-sky-200/30">
+              <svg viewBox="0 0 48 48" class="w-6 h-6" aria-hidden="true">
+                <path d="M5 38 L20 16 L29 29 L36 20 L44 38 Z" fill="#FFFFFF" fill-opacity="0.9" />
+                <line x1="8" y1="10" x2="42" y2="22" stroke="#38BDF8" stroke-width="2" />
+                <line x1="25" y1="16" x2="25" y2="23" stroke="#F59E0B" stroke-width="1.5" />
+                <rect x="20" y="23" width="10" height="7" rx="2" fill="#F59E0B" />
+              </svg>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold text-sky-300 tracking-wider block">DAY 02</span>
+              <h2 class="text-lg font-bold leading-tight">2日目：1月16日(土)</h2>
+            </div>
+          </div>
+          <span class="text-xs bg-white/15 px-2.5 py-1 rounded-full font-bold">遠征滑走・帰路</span>
+        </div>
+
+        <div class="space-y-3">
+          <!-- 07:30 起床・朝食・パッキング＆準備 -->
+          <div class="timeline-item relative">
+            <div class="timeline-line bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm card-lift flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-amber-600 text-white font-bold text-xs flex flex-col items-center justify-center shrink-0 z-10">
+                <span>07:30</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-navyDeep text-sm">起床・朝食（焼き魚定食）・準備</h3>
+                  <span class="text-[11px] bg-amber-50 text-amber-800 px-2 py-0.5 rounded-full font-bold shrink-0">パッキング</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">
+                  焼き魚定食で朝ごはんを食べたら、10:00チェックアウトに備えて荷物のパッキングと滑走準備を完了。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 08:45 チェックアウト・荷物ロッカー預け -->
+          <div class="timeline-item relative">
+            <div class="timeline-line bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm card-lift flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-slate-700 text-white font-bold text-xs flex flex-col items-center justify-center shrink-0 z-10">
+                <span>08:45</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-navyDeep text-sm">チェックアウト・荷物ロッカー預け</h3>
+                  <span class="text-[11px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full font-bold shrink-0">手ぶら滑走へ</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">
+                  チェックアウト手続きを済ませ、宿のコインロッカー（200〜300円）に荷物を預けてゲレンデへ直行。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 09:00 2日目午前滑走（よませ温泉スキー場） -->
+          <div class="timeline-item relative">
+            <div class="timeline-line bg-gradient-to-br from-sky-50 to-iceBlue rounded-2xl p-3.5 border border-sky-200 shadow-sm card-lift flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-winterBlue text-white font-bold text-xs flex flex-col items-center justify-center shrink-0 z-10 shadow">
+                <span>09:00</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-navyDeep text-sm">2日目午前滑走（よませ温泉へ遠征）</h3>
+                  <span class="text-[11px] bg-winterBlue text-white px-2 py-0.5 rounded-full font-bold shrink-0">共通リフト券</span>
+                </div>
+                <p class="text-xs text-slate-700 mt-1">
+                  朝の締まったバーンを狙い、共通リフト券で「よませ温泉スキー場」へ！急斜面やロングクルージングを経験者5人で満喫。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12:00 ゲレンデ昼食 -->
+          <div class="timeline-item relative">
+            <div class="timeline-line bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm card-lift flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-sky-600 text-white font-bold text-xs flex flex-col items-center justify-center shrink-0 z-10">
+                <span>12:00</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-navyDeep text-sm">ゲレンデ昼食</h3>
+                  <span class="text-[11px] bg-sky-50 text-sky-700 px-2 py-0.5 rounded-full font-bold shrink-0">ランチ休憩</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">
+                  ゲレンデレストランでランチ休憩。午後のラストランに向けてエネルギーチャージ。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 13:00 2日目午後滑走＆特典遊び -->
+          <div class="timeline-item relative">
+            <div class="timeline-line bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm card-lift flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-indigo-600 text-white font-bold text-xs flex flex-col items-center justify-center shrink-0 z-10">
+                <span>13:00</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-navyDeep text-sm">2日目午後滑走＆特典遊び</h3>
+                  <span class="text-[11px] bg-indigo-50 text-indigo-800 px-2 py-0.5 rounded-full font-bold shrink-0">ラストラン</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">
+                  高井富士側へ戻ってラストラン！余力があればプラン特典の「スノードライブ（2時間）」や「5名以上ソリ1時間無料」でワイワイ遊ぶのもアリ。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 15:00 レンタル返却 -->
+          <div class="timeline-item relative">
+            <div class="timeline-line bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm card-lift flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-slate-600 text-white font-bold text-xs flex flex-col items-center justify-center shrink-0 z-10">
+                <span>15:00</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-navyDeep text-sm">レンタル返却</h3>
+                  <span class="text-[11px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full font-bold shrink-0">早めに返却</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">
+                  バス出発前は返却カウンターが混み合うため、15:00頃を目安に余裕をもってギアを返却。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 15:30 滑走後の入浴＆着替え -->
+          <div class="timeline-item relative">
+            <div class="timeline-line bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm card-lift flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-teal-600 text-white font-bold text-xs flex flex-col items-center justify-center shrink-0 z-10">
+                <span>15:30</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-navyDeep text-sm">滑走後の入浴＆着替え</h3>
+                  <span class="text-[11px] bg-teal-50 text-teal-800 px-2 py-0.5 rounded-full font-bold shrink-0">入浴300円</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">
+                  チェックアウト後入浴（300円・15:00〜）で汗を流して帰路の私服へ着替え。ロッカーから荷物を回収。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 16:30 高井富士バスセンター発 -->
+          <div class="timeline-item relative">
+            <div class="timeline-line bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm card-lift flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-winterBlue text-white font-bold text-xs flex flex-col items-center justify-center shrink-0 z-10">
+                <span>16:30</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-navyDeep text-sm">高井富士バスセンター発</h3>
+                  <span class="text-[11px] bg-sky-50 text-winterBlue px-2 py-0.5 rounded-full font-bold shrink-0">土曜通常便</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">
+                  土曜日のため日曜のような1時間繰り上げはなく夕方発！USB/コンセント付シートでスマホ充電しながら帰路へ。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 22:10頃 新宿 到着・解散 -->
+          <div class="timeline-item relative">
+            <div class="timeline-line bg-navyDeep text-white rounded-2xl p-3.5 shadow-md flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-amberWarm text-white font-bold text-[11px] flex flex-col items-center justify-center shrink-0 z-10 leading-none">
+                <span>22:10</span>
+                <span class="text-[9px] mt-0.5">頃</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-white text-sm">新宿 到着・解散</h3>
+                  <span class="text-[11px] bg-white/15 text-amber-200 px-2 py-0.5 rounded-full font-bold shrink-0">お疲れ様！</span>
+                </div>
+                <p class="text-xs text-sky-100 mt-1">
+                  22:00〜22:20頃に新宿着予定。2日間フル滑走＆部屋飲みお疲れ様でした！
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 1人あたりの費用目安（インタラクティブ切替） -->
+      <section id="cost" class="scroll-mt-14">
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-md">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[11px] font-bold text-amberWarm tracking-wider block">BUDGET SIMULATOR</span>
+              <h2 class="text-lg font-bold text-navyDeep">1人あたりの費用目安</h2>
+            </div>
+            <span class="text-xs bg-amberSoft text-amber-900 font-bold px-2.5 py-1 rounded-full">
+              基準：基本18,500円
+            </span>
+          </div>
+
+          <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+            ツアー基本料金（設定幅15,300円〜23,800円のうち<strong>18,500円目安</strong>）＋リフト2日券変更B①（<strong>+1,500円</strong>）を基準に算出しています。
+          </p>
+
+          <!-- 切替タブ：ウェア持参組(2名) / フルレンタル組(3名) / 5人合計 -->
+          <div role="tablist" aria-label="費用表示の切替" class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-2xl mb-4">
+            <button
+              type="button"
+              role="tab"
+              id="tab-wear"
+              aria-selected="true"
+              onclick="switchCostTab('wear')"
+              class="cost-tab py-2.5 px-2 rounded-xl text-xs font-bold transition bg-navyDeep text-white shadow"
+            >
+              持参組（2名）
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-rental"
+              aria-selected="false"
+              onclick="switchCostTab('rental')"
+              class="cost-tab py-2.5 px-2 rounded-xl text-xs font-bold transition text-slate-700 hover:bg-white/60"
+            >
+              フルレン（3名）
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-total"
+              aria-selected="false"
+              onclick="switchCostTab('total')"
+              class="cost-tab py-2.5 px-2 rounded-xl text-xs font-bold transition text-slate-700 hover:bg-white/60"
+            >
+              5人合計
+            </button>
+          </div>
+
+          <!-- 選択中ビューの金額サマリーカード -->
+          <div id="cost-summary-box" class="bg-gradient-to-br from-iceBlue to-sky-100/70 border border-sky-200 rounded-2xl p-4 mb-4">
+            <div class="flex items-baseline justify-between">
+              <span id="cost-label" class="text-xs font-bold text-navyMid">ウェア持参組（1人あたり目安）</span>
+              <span id="cost-badge" class="text-[11px] font-bold bg-white text-winterBlue px-2.5 py-0.5 rounded-full border border-sky-200">
+                ボードのみレンタル
+              </span>
+            </div>
+            <div id="cost-main-amount" class="text-3xl font-bold text-navyDeep mt-1 tracking-tight">
+              約29,700<span class="text-base font-bold ml-0.5">円</span>
+            </div>
+            <div id="cost-split-hint" class="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-sky-200/80 text-xs">
+              <div class="bg-white/85 rounded-xl p-2">
+                <span class="text-[11px] text-slate-500 block">事前決済（ツアー＋2日券）</span>
+                <strong id="cost-prepaid" class="text-navyDeep text-sm">20,000円</strong>
+              </div>
+              <div class="bg-white/85 rounded-xl p-2">
+                <span class="text-[11px] text-slate-500 block">現地目安（補償・飲食・飲み会）</span>
+                <strong id="cost-local" class="text-amber-800 text-sm">約9,700円</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- 内訳リスト -->
+          <div id="cost-breakdown-list" class="space-y-2 text-xs">
+            <!-- JSで動的に描画 -->
+          </div>
+
+          <!-- 比較まとめフッター -->
+          <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+            <span>持参組：約29,700円/人</span>
+            <span>フルレン：約30,700円/人</span>
+            <span class="font-bold text-navyDeep">5人計：約151,500円</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 予約＆出発前チェックリスト -->
+      <section id="checklist" class="scroll-mt-14 pb-4">
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-md">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <!-- SVG：チェックリストアイコン -->
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" aria-hidden="true">
+                  <rect x="7" y="5" width="22" height="26" rx="4" stroke="currentColor" stroke-width="2.2" />
+                  <path d="M12 13L14.5 15.5L19.5 10.5" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <line x1="12" y1="20" x2="24" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  <line x1="12" y1="25" x2="21" y2="25" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold text-emerald-700 tracking-wider block">PRE-TRIP CHECKLIST</span>
+                <h2 class="text-lg font-bold text-navyDeep">予約＆出発前チェック</h2>
+              </div>
+            </div>
+            <span id="check-progress-badge" class="text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-full">
+              0 / 4 完了
+            </span>
+          </div>
+
+          <p class="text-xs text-slate-600 mb-3">
+            タップすると完了チェックを付けられます。予約操作と持ち物の最終確認に活用してください。
+          </p>
+
+          <div class="space-y-2.5" id="checklist-items">
+            <!-- 項目1 -->
+            <button
+              type="button"
+              onclick="toggleCheck(0)"
+              class="w-full text-left p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50/40 transition flex items-start gap-3"
+            >
+              <span id="box-0" class="w-6 h-6 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 mt-0.5 transition text-white font-bold text-xs">
+                ✓
+              </span>
+              <div class="flex-1 min-w-0">
+                <span class="inline-block text-[10px] font-bold bg-winterBlue/15 text-winterBlue px-2 py-0.5 rounded-full mb-1">予約時必須</span>
+                <div id="text-0" class="text-xs font-bold text-navyDeep leading-relaxed">
+                  「B① リフト2日券付（+1,500円）」を選択する
+                </div>
+                <p id="sub-0" class="text-[11px] text-slate-600 mt-0.5">
+                  現地窓口で2日券を買い足す（4,900円）より3,400円お得！全員忘れずに変更。
+                </p>
+              </div>
+            </button>
+
+            <!-- 項目2 -->
+            <button
+              type="button"
+              onclick="toggleCheck(1)"
+              class="w-full text-left p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50/40 transition flex items-start gap-3"
+            >
+              <span id="box-1" class="w-6 h-6 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 mt-0.5 transition text-white font-bold text-xs">
+                ✓
+              </span>
+              <div class="flex-1 min-w-0">
+                <span class="inline-block text-[10px] font-bold bg-winterBlue/15 text-winterBlue px-2 py-0.5 rounded-full mb-1">予約時推奨</span>
+                <div id="text-1" class="text-xs font-bold text-navyDeep leading-relaxed">
+                  「USBまたはコンセント付 のびのびシート」を選択する
+                </div>
+                <p id="sub-1" class="text-[11px] text-slate-600 mt-0.5">
+                  追加料金0円で10列シート仕様。往復約10時間の移動で足元＆充電が快適。
+                </p>
+              </div>
+            </button>
+
+            <!-- 項目3 -->
+            <button
+              type="button"
+              onclick="toggleCheck(2)"
+              class="w-full text-left p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50/40 transition flex items-start gap-3"
+            >
+              <span id="box-2" class="w-6 h-6 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 mt-0.5 transition text-white font-bold text-xs">
+                ✓
+              </span>
+              <div class="flex-1 min-w-0">
+                <span class="inline-block text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full mb-1">持参組2名</span>
+                <div id="text-2" class="text-xs font-bold text-navyDeep leading-relaxed">
+                  グローブ・ニット帽（またはヘルメット）を忘れずに
+                </div>
+                <p id="sub-2" class="text-[11px] text-slate-600 mt-0.5">
+                  ボードレンタルに含まれるのは「板＋ブーツ」のみ。ウェア・ゴーグル持参組は小物も確認。
+                </p>
+              </div>
+            </button>
+
+            <!-- 項目4 -->
+            <button
+              type="button"
+              onclick="toggleCheck(3)"
+              class="w-full text-left p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50/40 transition flex items-start gap-3"
+            >
+              <span id="box-3" class="w-6 h-6 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 mt-0.5 transition text-white font-bold text-xs">
+                ✓
+              </span>
+              <div class="flex-1 min-w-0">
+                <span class="inline-block text-[10px] font-bold bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-full mb-1">宿・現地現金</span>
+                <div id="text-3" class="text-xs font-bold text-navyDeep leading-relaxed">
+                  部屋着・バスタオル・洗面用具・現金を準備する
+                </div>
+                <p id="sub-3" class="text-[11px] text-slate-600 mt-0.5">
+                  宿は浴衣なし／バスタオル貸出300円（フェイスタオル・歯ブラシは付帯）。現地免責補償料・ロッカー・2日目入浴300円・飲み会代用に現金を携帯。
+                </p>
+              </div>
+            </button>
+          </div>
+
+          <!-- リセットボタン -->
+          <div class="mt-3 text-right">
+            <button
+              type="button"
+              onclick="resetChecks()"
+              class="text-[11px] text-slate-500 underline hover:text-navyDeep transition py-1 px-2"
+            >
+              チェック状態をリセット
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-navyDeep text-sky-100 text-center px-4 py-5 text-xs rounded-t-3xl">
+      <p class="font-bold text-white">信州・北志賀 スノボ旅のしおり</p>
+      <p class="text-[11px] text-sky-200/80 mt-1">
+        2027年1月15日(金)〜16日(土) ｜ X-JAM高井富士＆よませ温泉／シャトーテル北志賀
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. 費用目安タブ切替ロジック
+    // =========================================================
+    // 基準データ（ツアー基本料金18,500円目安＋リフト2日券変更+1,500円）
+    const COST_DATA = {
+      wear: {
+        label: 'ウェア持参組（2名・1人あたり目安）',
+        badge: 'ボードのみレンタル',
+        mainAmount: '約29,700',
+        prepaid: '20,000円',
+        local: '約9,700円',
+        items: [
+          { name: 'ツアー基本代金（目安）', desc: '往復バス・1泊2食・滞在中レンタル付', amount: '18,500円', tag: '事前決済' },
+          { name: 'リフト2日券変更（B①）', desc: '1日券から2日券へ事前アップグレード', amount: '1,500円', tag: '事前決済' },
+          { name: 'レンタル物損免責補償料', desc: 'ボード500円×2日（ウェア持参のため不要）', amount: '1,000円', tag: '現地現金' },
+          { name: 'ロッカー・入浴・タオル等', desc: 'ロッカー約600円＋2日目入浴300円＋タオル300円', amount: '約1,200円', tag: '現地現金' },
+          { name: '昼食2回・部屋飲み・SA等', desc: '昼食1,500円×2回＋部屋飲み代3,000円＋SA軽食1,500円', amount: '約7,500円', tag: '現地目安' },
+        ],
+      },
+      rental: {
+        label: 'フルレンタル組（3名・1人あたり目安）',
+        badge: 'ボード＋ウェア＆小物3点',
+        mainAmount: '約30,700',
+        prepaid: '20,000円',
+        local: '約10,700円',
+        items: [
+          { name: 'ツアー基本代金（目安）', desc: '往復バス・1泊2食・滞在中レンタル付', amount: '18,500円', tag: '事前決済' },
+          { name: 'リフト2日券変更（B①）', desc: '1日券から2日券へ事前アップグレード', amount: '1,500円', tag: '事前決済' },
+          { name: 'レンタル物損免責補償料', desc: 'ボード500円×2日＋ウェア500円×2日', amount: '2,000円', tag: '現地現金' },
+          { name: 'ロッカー・入浴・タオル等', desc: 'ロッカー約600円＋2日目入浴300円＋タオル300円', amount: '約1,200円', tag: '現地現金' },
+          { name: '昼食2回・部屋飲み・SA等', desc: '昼食1,500円×2回＋部屋飲み代3,000円＋SA軽食1,500円', amount: '約7,500円', tag: '現地目安' },
+        ],
+      },
+      total: {
+        label: '5人グループ合計目安（持参2名＋フルレン3名）',
+        badge: '5名トータル予算',
+        mainAmount: '約151,500',
+        prepaid: '100,000円',
+        local: '約51,500円',
+        items: [
+          { name: 'ツアー基本代金（5名分目安）', desc: '18,500円 × 5名', amount: '92,500円', tag: '事前決済' },
+          { name: 'リフト2日券変更B①（5名分）', desc: '1,500円 × 5名', amount: '7,500円', tag: '事前決済' },
+          { name: 'レンタル物損免責補償料（5名分）', desc: '持参組 1,000円×2名 + フルレン 2,000円×3名', amount: '8,000円', tag: '現地現金' },
+          { name: 'ロッカー・入浴・タオル等（5名分）', desc: '約1,200円 × 5名', amount: '約6,000円', tag: '現地現金' },
+          { name: '昼食2回・部屋飲み・SA等（5名分）', desc: '約7,500円 × 5名（部屋飲み約15,000円枠含む）', amount: '約37,500円', tag: '現地目安' },
+        ],
+      },
+    };
+
+    function switchCostTab(tabKey) {
+      // タブのアクティブスタイルを更新
+      const tabIds = ['wear', 'rental', 'total'];
+      tabIds.forEach((key) => {
+        const btn = document.getElementById(`tab-${key}`);
+        const isActive = key === tabKey;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) {
+          btn.className = 'cost-tab py-2.5 px-2 rounded-xl text-xs font-bold transition bg-navyDeep text-white shadow';
+        } else {
+          btn.className = 'cost-tab py-2.5 px-2 rounded-xl text-xs font-bold transition text-slate-700 hover:bg-white/60';
+        }
+      });
+
+      // 選択されたデータを反映
+      const data = COST_DATA[tabKey];
+      document.getElementById('cost-label').textContent = data.label;
+      document.getElementById('cost-badge').textContent = data.badge;
+      document.getElementById('cost-main-amount').innerHTML =
+        `${data.mainAmount}<span class="text-base font-bold ml-0.5">円</span>`;
+      document.getElementById('cost-prepaid').textContent = data.prepaid;
+      document.getElementById('cost-local').textContent = data.local;
+
+      // 内訳リストを生成
+      const listEl = document.getElementById('cost-breakdown-list');
+      listEl.innerHTML = data.items
+        .map((item) => {
+          const isPrepaid = item.tag === '事前決済';
+          const tagClass = isPrepaid
+            ? 'bg-sky-100 text-sky-800'
+            : 'bg-amber-100 text-amber-900';
+          return `
+            <div class="flex items-center justify-between gap-2 bg-slate-50 rounded-xl px-3 py-2.5 border border-slate-100">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-bold text-navyDeep truncate">${item.name}</span>
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${tagClass} shrink-0">${item.tag}</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5">${item.desc}</p>
+              </div>
+              <span class="font-bold text-navyDeep text-xs shrink-0">${item.amount}</span>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================
+    // 2. チェックリスト状態管理（タップ切替＆バッジ更新）
+    // =========================================================
+    const checkStates = [false, false, false, false];
+
+    function renderCheckStates() {
+      let doneCount = 0;
+      checkStates.forEach((checked, idx) => {
+        const box = document.getElementById(`box-${idx}`);
+        const title = document.getElementById(`text-${idx}`);
+        const sub = document.getElementById(`sub-${idx}`);
+
+        if (checked) {
+          doneCount++;
+          box.className = 'w-6 h-6 rounded-lg border-2 border-emerald-600 bg-emerald-600 flex items-center justify-center shrink-0 mt-0.5 transition text-white font-bold text-xs';
+          title.classList.add('check-done-text');
+          sub.classList.add('opacity-70');
+        } else {
+          box.className = 'w-6 h-6 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 mt-0.5 transition text-transparent font-bold text-xs';
+          title.classList.remove('check-done-text');
+          sub.classList.remove('opacity-70');
+        }
+      });
+
+      const badge = document.getElementById('check-progress-badge');
+      badge.textContent = `${doneCount} / ${checkStates.length} 完了`;
+      if (doneCount === checkStates.length) {
+        badge.className = 'text-xs font-bold bg-emerald-600 text-white px-2.5 py-1 rounded-full shadow-sm';
+      } else {
+        badge.className = 'text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-full';
+      }
+    }
+
+    function toggleCheck(index) {
+      if (index < 0 || index >= checkStates.length) return;
+      checkStates[index] = !checkStates[index];
+      renderCheckStates();
+    }
+
+    function resetChecks() {
+      for (let i = 0; i < checkStates.length; i++) {
+        checkStates[i] = false;
+      }
+      renderCheckStates();
+    }
+
+    // 初期描画を実行
+    document.addEventListener('DOMContentLoaded', () => {
+      switchCostTab('wear');
+      renderCheckStates();
+    });
+  </script>
+</body>
+</html>
